@@ -120,5 +120,4 @@ router.delete("/product-categories/:id", async (req: Request, res: Response) => 
         return;
     }
 });
-
 export default router;

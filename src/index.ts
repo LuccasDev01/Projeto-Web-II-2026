@@ -7,6 +7,8 @@ import dotenv from "dotenv";
 //importar a biblioteca para permitir conexões externas
 import cors from "cors";
 
+import { verifyToken } from "./middlewares/authMiddleware";
+
 //Carregar as variáveis de ambiente do arquivo .env
 dotenv.config();
 
@@ -25,19 +27,27 @@ app.use(cors());
 //Incluir os controllers
 import AuthController from "./controllers/AuthController";
 import SituationsController from "./controllers/SituationsController";
-
+import UsersController from "./controllers/UsersController";
 import ProductCategoriesController from "./controllers/ProductCategoriesController";
 import ProductSituationsController from "./controllers/ProductSituationsController";
 import ProductsController from "./controllers/ProductsController";
 import TestConnectionController from "./controllers/TestConnectionController";
 
 //Criar as rotas
+
 app.use("/", TestConnectionController);
 app.use("/", AuthController);
+app.use("/", UsersController);
 app.use("/", SituationsController);
 app.use("/", ProductCategoriesController);
 app.use("/", ProductSituationsController);
 app.use("/", ProductsController);
+app.use("/", AuthController);                       // /login (pública)
+app.use("/products", verifyToken, ProductsController);
+app.use("/situations", verifyToken, SituationsController);
+app.use("/product-categories", verifyToken, ProductCategoriesController);
+app.use("/product-situations", verifyToken, ProductSituationsController);
+app.use("/users", verifyToken, UsersController);
 
 //Inicializar a conexão com o banco de dados
 AppDataSource.initialize().then(() => {

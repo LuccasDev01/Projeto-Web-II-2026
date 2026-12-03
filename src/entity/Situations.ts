@@ -10,6 +10,9 @@ export class Situation {
     @Column({ unique: true })
     nameSituation!: string;
 
+    @OneToMany(() => User, (user) => user.situation)
+    user!: User[];
+
     @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
     CreatedAt!: Date;
 
