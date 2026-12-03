@@ -1,6 +1,7 @@
 import { DataSource } from "typeorm";
 import { User } from "../entity/Users";
 import { Situation } from "../entity/Situations";
+import bcrypt from "bcryptjs";
 
 export default class CreateUsersSeeds {
     public static async run(dataSource: DataSource): Promise<void> {
@@ -18,9 +19,12 @@ export default class CreateUsersSeeds {
             return;
         }
 
-       const users = [
-            { name: "Maria Silva", email: "maria@email.com", password: "123456", situation: situation },
-            { name: "João Souza", email: "joao@email.com", password: "123456", situation: situation},
+        // A senha precisa ser salva criptografada, senão o login não reconhece
+        const passwordHash = await bcrypt.hash("123456", 8);
+
+        const users = [
+            { name: "Maria Silva", email: "maria@email.com", password: passwordHash, situationId: situation.id },
+            { name: "João Souza", email: "joao@email.com", password: passwordHash, situationId: situation.id },
         ];
         await repository.save(users);
         console.log("Seed de usuários executado com sucesso!");

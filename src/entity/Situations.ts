@@ -7,18 +7,16 @@ export class Situation {
     id!: number;
 
     //nome da situação
-    @Column({ unique: true })
+    @Column({ type: "varchar", length: 255, unique: true })
     nameSituation!: string;
 
-    @OneToMany(() => User, (user) => user.situation)
-    user!: User[];
-
     @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
-    CreatedAt!: Date;
+    createdAt!: Date;
 
     @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
     updatedAt!: Date;
 
+    // Uma situação pode ter vários usuários
     @OneToMany(() => User, (user) => user.situation)
     users!: User[];
 }

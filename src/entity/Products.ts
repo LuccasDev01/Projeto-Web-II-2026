@@ -7,8 +7,26 @@ export class Product {
     @PrimaryGeneratedColumn()
     id!: number;
 
-    @Column()
+    @Column({ type: "varchar", length: 255 })
     name!: string;
+
+    @Column({ type: "varchar", length: 255 })
+    slug!: string;
+
+    @Column({ type: "longtext" })
+    description!: string;
+
+    // O MySQL devolve DECIMAL como texto; o transformer converte para número
+    @Column({
+        type: "decimal",
+        precision: 10,
+        scale: 2,
+        transformer: {
+            to: (value: number) => value,
+            from: (value: string | null) => (value === null ? null : parseFloat(value)),
+        },
+    })
+    price!: number;
 
     @Column()
     productSituationId!: number;

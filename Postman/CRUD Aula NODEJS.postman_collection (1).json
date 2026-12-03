@@ -7,6 +7,53 @@
   },
   "item": [
     {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "LOGIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Salva o token na variável da coleção para as outras requisições",
+                  "const body = pm.response.json();",
+                  "if (body.token) { pm.collectionVariables.set(\"token\", body.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"maria@email.com\",\n    \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/login",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Situations",
       "item": [
         {
@@ -358,7 +405,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Notebook\",\r\n    \"productSituationId\": 1,\r\n    \"productCategoryId\": 2\r\n}",
+              "raw": "{\n    \"name\": \"Notebook Gamer\",\n    \"slug\": \"notebook-gamer\",\n    \"description\": \"Notebook com placa de vídeo dedicada e 16 GB de RAM.\",\n    \"price\": 5299.9,\n    \"productSituationId\": 1,\n    \"productCategoryId\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -480,6 +527,21 @@
       "key": "host",
       "value": "http://localhost:8080",
       "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }

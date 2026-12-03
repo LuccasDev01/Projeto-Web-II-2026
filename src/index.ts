@@ -35,19 +35,17 @@ import TestConnectionController from "./controllers/TestConnectionController";
 
 //Criar as rotas
 
-app.use("/", TestConnectionController);
-app.use("/", AuthController);
-app.use("/", UsersController);
-app.use("/", SituationsController);
-app.use("/", ProductCategoriesController);
-app.use("/", ProductSituationsController);
-app.use("/", ProductsController);
-app.use("/", AuthController);                       // /login (pública)
-app.use("/products", verifyToken, ProductsController);
-app.use("/situations", verifyToken, SituationsController);
-app.use("/product-categories", verifyToken, ProductCategoriesController);
-app.use("/product-situations", verifyToken, ProductSituationsController);
-app.use("/users", verifyToken, UsersController);
+// Rotas públicas (não precisam de token)
+app.use("/", TestConnectionController); // /test-connection
+app.use("/", AuthController);           // /login, /register, /recover-password...
+
+// Rotas protegidas: daqui pra baixo, toda requisição precisa do header
+// "Authorization: Bearer <token>"
+app.use("/", verifyToken, UsersController);              // /users
+app.use("/", verifyToken, SituationsController);         // /situations
+app.use("/", verifyToken, ProductCategoriesController);  // /product-categories
+app.use("/", verifyToken, ProductSituationsController);  // /product-situations
+app.use("/", verifyToken, ProductsController);           // /products
 
 //Inicializar a conexão com o banco de dados
 AppDataSource.initialize().then(() => {

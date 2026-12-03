@@ -21,8 +21,22 @@ export default class CreateProductsSeeds {
         }
 
         await repository.save(repository.create([
-            { name: "Notebook", productCategoryId: category.id, productSituationId: situation.id },
-            { name: "Mouse", productCategoryId: category.id, productSituationId: situation.id },
+            {
+                name: "Notebook",
+                slug: "notebook",
+                description: "Notebook com 16 GB de RAM e SSD de 512 GB.",
+                price: 3499.9,
+                productCategoryId: category.id,
+                productSituationId: situation.id,
+            },
+            {
+                name: "Mouse",
+                slug: "mouse",
+                description: "Mouse sem fio com 3 botões.",
+                price: 79.9,
+                productCategoryId: category.id,
+                productSituationId: situation.id,
+            },
         ]));
         console.log("Seed de produtos executado com sucesso!");
     }
